@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Double Youpï Refined Media Library 0.3.25\n"
+"Project-Id-Version: Double Youpï Refined Media Library 0.3.26\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/doubleyoupi-refined-media-library\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-29T21:13:49+00:00\n"
+"POT-Creation-Date: 2026-11-12T01:17:34+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: doubleyoupi-refined-media-library\n"
@@ -41,11 +41,11 @@ msgstr ""
 msgid "https://doubleyoupi.com"
 msgstr ""
 
-#: doubleyoupi-refined-media-library.php:58
+#: doubleyoupi-refined-media-library.php:63
 msgid "Another Double Youpï plugin that already includes Double Youpï Refined Media Library is active, so this standalone copy stepped aside to stay out of its way. Want to run it on its own? Deactivate the other plugin first."
 msgstr ""
 
-#: doubleyoupi-refined-media-library.php:59
+#: doubleyoupi-refined-media-library.php:64
 msgid "Double Youpï Refined Admin Dashboard is active, and it includes this whole media library: folders, collections and the detail panel. This copy stepped aside. Your folders, collections and settings are untouched, and the dashboard is using them right now. Want the media library on its own? Deactivate Refined Admin Dashboard first."
 msgstr ""
 
@@ -762,16 +762,16 @@ msgstr ""
 #: src/Modules/MediaLibrary/FolderManagerI18n.php:91
 #, php-format
 msgid ""
-"Delete folder « %s »?\n"
+"Delete folder “%s”?\n"
 "\n"
-"Media inside won’t be deleted, they will be moved to « Media without folder »."
+"Media inside won’t be deleted, they will be moved to “Media without folder”."
 msgstr ""
 
 #. translators: %s: collection name.
 #: src/Modules/MediaLibrary/FolderManagerI18n.php:95
 #, php-format
 msgid ""
-"Delete collection « %s »?\n"
+"Delete collection “%s”?\n"
 "\n"
 "Media files won’t be deleted, they will simply be removed from this collection."
 msgstr ""
@@ -787,13 +787,13 @@ msgstr ""
 #. translators: %s: folder name.
 #: src/Modules/MediaLibrary/FolderManagerI18n.php:103
 #, php-format
-msgid "Folder « %s » deleted"
+msgid "Folder “%s” deleted"
 msgstr ""
 
 #. translators: %s: collection name.
 #: src/Modules/MediaLibrary/FolderManagerI18n.php:105
 #, php-format
-msgid "Collection « %s » deleted"
+msgid "Collection “%s” deleted"
 msgstr ""
 
 #: src/Modules/MediaLibrary/FolderManagerI18n.php:106
@@ -823,37 +823,37 @@ msgstr ""
 #. translators: %s: folder name.
 #: src/Modules/MediaLibrary/FolderManagerI18n.php:114
 #, php-format
-msgid "1 file moved to « %s »"
+msgid "1 file moved to “%s”"
 msgstr ""
 
 #. translators: %1$d: number of files; %2$s: folder name.
 #: src/Modules/MediaLibrary/FolderManagerI18n.php:116
 #, php-format
-msgid "%1$d files moved to « %2$s »"
+msgid "%1$d files moved to “%2$s”"
 msgstr ""
 
 #. translators: %s: collection name.
 #: src/Modules/MediaLibrary/FolderManagerI18n.php:118
 #, php-format
-msgid "1 file added to « %s »"
+msgid "1 file added to “%s”"
 msgstr ""
 
 #. translators: %1$d: number of files; %2$s: collection name.
 #: src/Modules/MediaLibrary/FolderManagerI18n.php:120
 #, php-format
-msgid "%1$d files added to « %2$s »"
+msgid "%1$d files added to “%2$s”"
 msgstr ""
 
 #. translators: %s: collection name.
 #: src/Modules/MediaLibrary/FolderManagerI18n.php:122
 #, php-format
-msgid "Already in « %s »"
+msgid "Already in “%s”"
 msgstr ""
 
 #. translators: %s: collection name.
 #: src/Modules/MediaLibrary/FolderManagerI18n.php:124
 #, php-format
-msgid "All already in « %s »"
+msgid "All already in “%s”"
 msgstr ""
 
 #. translators: %1$d: number of files moved; %2$d: number already present.

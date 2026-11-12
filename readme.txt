@@ -4,7 +4,7 @@ Tags: media library organizer, media folders, folders, media library, webp
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 0.3.25
+Stable tag: 0.3.26
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -142,6 +142,10 @@ Privacy policy: https://doubleyoupi.com/privacy
 8. One-click import from FileBird, Real Media Library, HappyFiles, Folders and Enhanced Media Library.
 
 == Changelog ==
+
+= 0.3.26 =
+* Fix: when Refined Admin Dashboard is also active, the note saying this copy stepped aside is shown only to those who can manage plugins, no longer to editors.
+* Change: folder and collection messages quote names with curly quotes in English.
 
 = 0.3.25 =
 * Fix: WebP and AVIF conversion on upload keeps working when another plugin hands back an unexpected value for the image metadata.
@@ -307,6 +311,9 @@ Privacy policy: https://doubleyoupi.com/privacy
 * First public release. Nested folders with drag-to-reorganise and a right-click menu, collections, a Finder-style detail panel, duplicate and orphan cleanup, automatic alt text and titles, WebP/AVIF conversion on upload, and one-click import from FileBird, Real Media Library, HappyFiles, Folders and Enhanced Media Library.
 
 == Upgrade Notice ==
+
+= 0.3.26 =
+The stand-down note is for administrators only.
 
 = 0.3.25 =
 Settings: no stray checkbox next to a disabled switch.
