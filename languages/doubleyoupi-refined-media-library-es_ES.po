@@ -3,7 +3,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/doubleyoupi-"
 "refined-media-library\n"
-"POT-Creation-Date: 2026-11-12T01:17:34+00:00\n"
+"POT-Creation-Date: 2026-12-16T11:17:39+00:00\n"
 "Language: es_ES\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 
@@ -67,7 +67,7 @@ msgstr ""
 #: src/Admin/AdminMenu.php:80 src/Admin/AdminMenu.php:202
 #: src/Admin/OverviewPage.php:158 src/Admin/OverviewPage.php:577
 #: src/Modules/MediaLibrary/FolderManagerI18n.php:64
-#: src/Modules/MediaLibrary/MediaLibrary.php:210
+#: src/Modules/MediaLibrary/MediaLibrary.php:213
 msgid "Settings"
 msgstr "Ajustes"
 
@@ -572,8 +572,8 @@ msgstr ""
 "inteligente, navegación rediseñada, tablas de contenido renovadas, modo "
 "oscuro y tu marca."
 
-#: src/Core/ModuleCatalog.php:49 src/Modules/MediaLibrary/MediaLibrary.php:141
-#: src/Modules/MediaLibrary/MediaLibrary.php:222
+#: src/Core/ModuleCatalog.php:49 src/Modules/MediaLibrary/MediaLibrary.php:144
+#: src/Modules/MediaLibrary/MediaLibrary.php:225
 msgid "Refined Media Library"
 msgstr "Refined Media Library"
 
@@ -1249,15 +1249,15 @@ msgstr ""
 "Double Youpï Refined Media Library está instalado y en segundo plano: "
 "actívalo de nuevo si quieres la biblioteca de medios sin el resto."
 
-#: src/Modules/MediaLibrary/MediaLibrary.php:142
+#: src/Modules/MediaLibrary/MediaLibrary.php:145
 msgid "Media Library"
 msgstr "Biblioteca de medios"
 
-#: src/Modules/MediaLibrary/MediaLibrary.php:213
+#: src/Modules/MediaLibrary/MediaLibrary.php:216
 msgid "Unused media"
 msgstr "Medios sin uso"
 
-#: src/Modules/MediaLibrary/MediaLibrary.php:218
+#: src/Modules/MediaLibrary/MediaLibrary.php:221
 #: src/Modules/MediaLibrary/Migration/MigrationI18n.php:25
 msgid "Import"
 msgstr "Importar"

@@ -135,6 +135,9 @@ class MediaLibrary extends AbstractModule {
 		MigrationManager::instance()->boot();
 		MediaManagerConflict::instance()->boot();
 		( new FeedbackOwner() )->boot();
+		// The profile's colour scheme gives the accent when Refined Admin
+		// Dashboard is absent (default scheme: the violet stays).
+		( new SchemeAccent() )->boot();
 
 		// Tabbed page: callback on this class to manage the active tab.
 		AdminMenu::add_page(
