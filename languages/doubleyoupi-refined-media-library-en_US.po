@@ -5,7 +5,7 @@ msgstr ""
 "Project-Id-Version: Double Youpi 0.9.40-dev\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/doubleyoupi-"
 "refined-media-library\n"
-"POT-Creation-Date: 2026-12-16T11:17:39+00:00\n"
+"POT-Creation-Date: 2026-12-17T14:25:43+00:00\n"
 "PO-Revision-Date: 2026-05-20 22:31+0000\n"
 "Last-Translator: Double Youpï\n"
 "Language-Team: Double Youpï (English (United States))\n"
@@ -92,7 +92,7 @@ msgstr ""
 #: src/Admin/Feedback.php:217 src/Admin/Feedback.php:225
 #: src/Admin/Feedback.php:350 src/Admin/Feedback.php:411
 #: src/Admin/OverviewPage.php:680
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:137
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:143
 msgid "Close"
 msgstr "Close"
 
@@ -187,7 +187,7 @@ msgid "or paste an image here (Ctrl/Cmd + V)"
 msgstr "or paste an image here (Ctrl/Cmd + V)"
 
 #: src/Admin/Feedback.php:379
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:165
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:171
 msgid "Remove"
 msgstr "Remove"
 
@@ -393,7 +393,7 @@ msgid "Suite"
 msgstr "Suite"
 
 #: src/Admin/OverviewPage.php:184 src/Admin/OverviewPage.php:224
-#: src/Modules/MediaLibrary/FolderService.php:252
+#: src/Modules/MediaLibrary/FolderService.php:267
 #: src/Modules/MediaLibrary/Integrations/BricksFolderProvider.php:159
 #: src/Modules/MediaLibrary/Integrations/BricksFolderProvider.php:187
 msgid "Access denied."
@@ -469,12 +469,12 @@ msgid "In the suite"
 msgstr "In the suite"
 
 #: src/Admin/OverviewPage.php:689
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:135
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:141
 msgid "Previous"
 msgstr "Previous"
 
 #: src/Admin/OverviewPage.php:691
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:136
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:142
 msgid "Next"
 msgstr "Next"
 
@@ -606,14 +606,29 @@ msgstr "Move to folder…"
 msgid "Add to collection…"
 msgstr "Add to collection…"
 
-#: src/Modules/MediaLibrary/FolderManager.php:629
-#: src/Modules/MediaLibrary/FolderManager.php:665
+#: src/Modules/MediaLibrary/FolderManager.php:624
+#: src/Modules/MediaLibrary/FolderService.php:151
+#: src/Modules/MediaLibrary/FolderService.php:154
+#: src/Modules/MediaLibrary/FolderService.php:180
+#: src/Modules/MediaLibrary/FolderService.php:199
+#: src/Modules/MediaLibrary/FolderService.php:235
+#: src/Modules/MediaLibrary/FolderService.php:270
+#: src/Modules/MediaLibrary/Integrations/BricksFolderProvider.php:259
+#: src/Modules/MediaLibrary/Integrations/BricksFolderProvider.php:271
+#: src/Modules/MediaLibrary/Integrations/BricksFolderProvider.php:286
+#: src/Modules/MediaLibrary/Integrations/BricksFolderProvider.php:393
+#: src/Modules/MediaLibrary/Migration/MigrationI18n.php:43
+msgid "Something went wrong. Please try again."
+msgstr "Something went wrong. Please try again."
+
+#: src/Modules/MediaLibrary/FolderManager.php:637
+#: src/Modules/MediaLibrary/FolderManager.php:679
 #: src/Modules/MediaLibrary/FolderService.php:202
 msgid "A folder cannot be moved into itself or one of its subfolders."
 msgstr "A folder cannot be moved into itself or one of its subfolders."
 
-#: src/Modules/MediaLibrary/FolderManager.php:690
-#: src/Modules/MediaLibrary/FolderService.php:241
+#: src/Modules/MediaLibrary/FolderManager.php:714
+#: src/Modules/MediaLibrary/FolderService.php:247
 msgid "Could not delete folder."
 msgstr "Could not delete folder."
 
@@ -657,7 +672,7 @@ msgid "Delete this folder? Media files will not be deleted."
 msgstr "Delete this folder? Media files will not be deleted."
 
 #: src/Modules/MediaLibrary/FolderManagerI18n.php:44
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:162
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:168
 #: src/Modules/MediaLibrary/FolderTaxonomy.php:195
 msgid "No folder"
 msgstr "No folder"
@@ -748,7 +763,7 @@ msgid "Create"
 msgstr "Create"
 
 #: src/Modules/MediaLibrary/FolderManagerI18n.php:78
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:169
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:175
 msgid "Delete"
 msgstr "Delete"
 
@@ -835,333 +850,339 @@ msgstr "Could not delete collection"
 msgid "Move failed"
 msgstr "Move failed"
 
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:109
+#. translators: 1: folder name, 2: name of the folder it was moved into.
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:110
+#, php-format
+msgid "“%1$s” moved into “%2$s”"
+msgstr "“%1$s” moved into “%2$s”"
+
+#. translators: %s: folder name.
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:112
+#, php-format
+msgid "“%s” moved to the top level"
+msgstr "“%s” moved to the top level"
+
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:113
+msgid "Undo"
+msgstr "Undo"
+
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:114
+msgid "Subfolders"
+msgstr "Subfolders"
+
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:115
 msgid "Add failed"
 msgstr "Add failed"
 
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:110
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:116
 msgid "folder"
 msgstr "folder"
 
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:111
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:117
 msgid "collection"
 msgstr "collection"
 
 #. translators: %s: folder name.
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:114
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:120
 #, php-format
 msgid "1 file moved to “%s”"
 msgstr "1 file moved to “%s”"
 
 #. translators: %1$d: number of files; %2$s: folder name.
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:116
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:122
 #, php-format
 msgid "%1$d files moved to “%2$s”"
 msgstr "%1$d files moved to “%2$s”"
 
 #. translators: %s: collection name.
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:118
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:124
 #, php-format
 msgid "1 file added to “%s”"
 msgstr "1 file added to “%s”"
 
 #. translators: %1$d: number of files; %2$s: collection name.
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:120
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:126
 #, php-format
 msgid "%1$d files added to “%2$s”"
 msgstr "%1$d files added to “%2$s”"
 
 #. translators: %s: collection name.
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:122
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:128
 #, php-format
 msgid "Already in “%s”"
 msgstr "Already in “%s”"
 
 #. translators: %s: collection name.
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:124
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:130
 #, php-format
 msgid "All already in “%s”"
 msgstr "All already in “%s”"
 
 #. translators: %1$d: number of files moved; %2$d: number already present.
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:126
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:132
 #, php-format
 msgid "%1$d moved, %2$d already present"
 msgstr "%1$d moved, %2$d already present"
 
 #. translators: %1$d: number of files added; %2$d: number already present.
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:128
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:134
 #, php-format
 msgid "%1$d added, %2$d already present"
 msgstr "%1$d added, %2$d already present"
 
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:131
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:133
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:137
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:139
 msgid "Loading…"
 msgstr "Loading…"
 
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:132
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:138
 msgid "Loading details…"
 msgstr "Loading details…"
 
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:134
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:140
 msgid "Loading error."
 msgstr "Loading error."
 
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:138
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:144
 msgid "Drag to resize"
 msgstr "Drag to resize"
 
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:139
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:145
 msgid "View full size"
 msgstr "View full size"
 
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:141
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:147
 msgid "Information"
 msgstr "Information"
 
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:142
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:148
 msgid "Date"
 msgstr "Date"
 
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:143
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:149
 #: src/Modules/MediaLibrary/OrphanAdminPage.php:160
 msgid "Type"
 msgstr "Type"
 
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:144
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:150
 msgid "Dimensions"
 msgstr "Dimensions"
 
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:145
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:151
 #: src/Modules/MediaLibrary/OrphanAdminPage.php:161
 msgid "Size"
 msgstr "Size"
 
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:146
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:152
 msgid "Alternative text"
 msgstr "Alternative text"
 
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:147
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:153
 msgid "Describe the image for accessibility…"
 msgstr "Describe the image for accessibility…"
 
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:148
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:154
 msgid "Title"
 msgstr "Title"
 
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:152
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:158
 msgid "Caption"
 msgstr "Caption"
 
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:153
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:159
 msgid "Description"
 msgstr "Description"
 
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:156
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:162
 msgid "You can view this file but not edit it."
 msgstr "You can view this file but not edit it."
 
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:157
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:163
 msgid "File URL"
 msgstr "File URL"
 
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:158
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:164
 msgid "Copy"
 msgstr "Copy"
 
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:159
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:165
 msgid "Copied!"
 msgstr "Copied!"
 
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:161
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:167
 #: src/Modules/MediaLibrary/FolderTaxonomy.php:64
 #: src/Modules/MediaLibrary/Migration/MigrationI18n.php:44
 msgid "Folder"
 msgstr "Folder"
 
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:163
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:169
 msgid "+ Add to a collection"
 msgstr "+ Add to a collection"
 
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:164
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:170
 msgid "No collection"
 msgstr ""
 
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:167
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:173
 msgid "Save"
 msgstr "Save"
 
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:168
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:174
 msgid "Edit"
 msgstr "Edit"
 
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:170
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:176
 msgid "Saving…"
 msgstr "Saving…"
 
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:171
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:177
 msgid "Saved ✓"
 msgstr "Saved ✓"
 
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:172
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:178
 msgid "Error, try again"
 msgstr ""
 
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:174
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:180
 msgid "Not used in content."
 msgstr "Not used in content."
 
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:175
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:181
 msgid "(untitled)"
 msgstr "(untitled)"
 
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:177
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:183
 msgid "Permanently delete this file? This action cannot be undone."
 msgstr "Permanently delete this file? This action cannot be undone."
 
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:178
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:184
 msgid "Could not delete this file."
 msgstr "Could not delete this file."
 
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:179
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:185
 msgid "Unsaved changes will be lost. Continue?"
 msgstr "Unsaved changes will be lost. Continue?"
 
 #. translators: shown after the panel saved pending edits on its own when the user moved to another media file.
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:182
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:188
 msgid "Changes saved"
 msgstr "Changes saved"
 
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:183
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:189
 msgid "Could not save your changes"
 msgstr "Could not save your changes"
 
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:184
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:190
 msgid "You have unsaved changes"
 msgstr "You have unsaved changes"
 
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:190
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:196
 msgid "B"
 msgstr "B"
 
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:191
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:197
 msgid "KB"
 msgstr "KB"
 
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:192
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:198
 msgid "MB"
 msgstr "MB"
 
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:195
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:201
 msgid "All types"
 msgstr "All types"
 
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:196
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:202
 msgid "Images"
 msgstr "Images"
 
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:197
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:203
 msgid "Videos"
 msgstr "Videos"
 
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:198
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:204
 msgid "Audio"
 msgstr "Audio"
 
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:199
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:205
 msgid "Documents"
 msgstr "Documents"
 
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:200
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:206
 msgid "SVG"
 msgstr "SVG"
 
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:201
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:207
 msgid "Mine"
 msgstr "Mine"
 
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:204
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:210
 msgid "Search"
 msgstr "Search"
 
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:207
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:213
 msgid "No media selected."
 msgstr "No media selected."
 
 #. translators: %d: number of selected media files.
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:211
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:217
 #, php-format
 msgid "Edit metadata (%d)"
 msgstr "Edit metadata (%d)"
 
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:212
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:218
 msgid "Bulk edit"
 msgstr "Bulk edit"
 
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:213
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:219
 msgid "1 file selected"
 msgstr "1 file selected"
 
 #. translators: %d: number of selected media files.
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:215
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:221
 #, php-format
 msgid "%d files selected"
 msgstr "%d files selected"
 
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:216
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:222
 msgid "Leave a field empty to keep each file’s existing value unchanged."
 msgstr "Leave a field empty to keep each file’s existing value unchanged."
 
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:217
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:223
 msgid "Alt text"
 msgstr "Alt text"
 
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:218
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:224
 msgid "Describe the image…"
 msgstr "Describe the image…"
 
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:219
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:225
 msgid "File title…"
 msgstr "File title…"
 
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:220
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:226
 msgid "Apply to 1 file"
 msgstr "Apply to 1 file"
 
 #. translators: %d: number of selected media files.
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:222
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:228
 #, php-format
 msgid "Apply to %d files"
 msgstr "Apply to %d files"
 
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:223
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:229
 msgid "Applying…"
 msgstr "Applying…"
 
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:224
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:230
 msgid "Retry"
 msgstr "Retry"
 
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:227
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:233
 msgid "More fields"
 msgstr "More fields"
 
-#: src/Modules/MediaLibrary/FolderService.php:151
-#: src/Modules/MediaLibrary/FolderService.php:154
-#: src/Modules/MediaLibrary/FolderService.php:180
-#: src/Modules/MediaLibrary/FolderService.php:199
-#: src/Modules/MediaLibrary/FolderService.php:235
-#: src/Modules/MediaLibrary/FolderService.php:255
-#: src/Modules/MediaLibrary/Integrations/BricksFolderProvider.php:259
-#: src/Modules/MediaLibrary/Integrations/BricksFolderProvider.php:271
-#: src/Modules/MediaLibrary/Integrations/BricksFolderProvider.php:286
-#: src/Modules/MediaLibrary/Integrations/BricksFolderProvider.php:393
-#: src/Modules/MediaLibrary/Migration/MigrationI18n.php:43
-msgid "Something went wrong. Please try again."
-msgstr "Something went wrong. Please try again."
-
-#: src/Modules/MediaLibrary/FolderService.php:278
+#: src/Modules/MediaLibrary/FolderService.php:293
 #: src/Modules/MediaLibrary/Integrations/BricksFolderProvider.php:413
 msgid "A folder or collection with this name already exists here."
 msgstr "A folder or collection with this name already exists here."

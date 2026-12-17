@@ -6502,3 +6502,130 @@ body.rtl .dy-rh-left {
 	left: auto;
 	right: 0;
 }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   FOLDERS: finding a folder again after a move (RML 0.3.28)
+   Customer report of 17/12/2026: folders dropped into a year "disappeared".
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* The folder list scrolls on its own, and an overlay scrollbar shows nothing
+   at rest: a fade on the edge says more folders are there. */
+#dy-folder-tree.dy-tree--more-below {
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 36px), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 36px), transparent);
+}
+#dy-folder-tree.dy-tree--more-above {
+  -webkit-mask-image: linear-gradient(to top, #000 calc(100% - 36px), transparent);
+  mask-image: linear-gradient(to top, #000 calc(100% - 36px), transparent);
+}
+#dy-folder-tree.dy-tree--more-above.dy-tree--more-below {
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 36px, #000 calc(100% - 36px), transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 36px, #000 calc(100% - 36px), transparent);
+}
+
+/* A moved folder lights up for a moment where it landed. */
+@keyframes dy-folder-flash {
+  0%, 35% { background: color-mix(in srgb, var(--accent, #5b3efe) 26%, transparent); }
+  100% { background: transparent; }
+}
+.dy-folder-item.dy-folder-flash {
+  animation: dy-folder-flash 1.8s ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .dy-folder-item.dy-folder-flash {
+    animation: none;
+    outline: 2px solid var(--accent, #5b3efe);
+    outline-offset: -2px;
+  }
+}
+
+/* Subfolders of the open folder, above the grid. */
+.dy-subfolders {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 4px 0 18px;
+}
+.dy-subfolders__label {
+  margin-right: 4px;
+  font: 500 11px/1 var(--font-mono, ui-monospace, monospace);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-mute, #8a8b92);
+}
+.dy-subfolders__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border: 1px solid var(--line, #1e2235);
+  border-radius: 8px;
+  background: var(--bg-card, #161a23);
+  color: var(--ink, #ecedf2);
+  font: 500 13px/1.2 var(--font-body, system-ui, sans-serif);
+  cursor: pointer;
+  transition: background 0.12s, border-color 0.12s;
+}
+.dy-subfolders__item:hover {
+  background: var(--bg-elev, #1d2030);
+  border-color: color-mix(in srgb, var(--accent, #5b3efe) 45%, transparent);
+}
+.dy-subfolders__item:focus-visible {
+  outline: 2px solid var(--accent, #5b3efe);
+  outline-offset: 2px;
+}
+.dy-subfolders__item .dashicons {
+  width: 16px;
+  height: 16px;
+  font-size: 16px;
+  color: var(--ink-mute, #8a8b92);
+}
+.dy-subfolders__count {
+  font-size: 11px;
+  color: var(--ink-mute, #8a8b92);
+}
+
+/* A toast with an action (Undo) takes clicks. */
+.dy-toast.dy-toast--action {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding-right: 8px;
+  pointer-events: auto;
+}
+.dy-toast__action {
+  padding: 5px 12px;
+  border: 0;
+  border-radius: 100px;
+  background: rgba(255, 255, 255, 0.18);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.dy-toast__action:hover,
+.dy-toast__action:focus-visible {
+  background: rgba(255, 255, 255, 0.3);
+  outline: none;
+}
+
+/* "Move to…" with many folders: the menu scrolls instead of leaving the screen. */
+.dy-ctx-menu {
+  max-height: calc(100vh - 16px);
+  overflow-y: auto;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   TEXT POINTER on dark fields (RML 0.3.28)
+   The system text pointer (macOS I-beam: black with a hairline white edge)
+   all but vanishes over a near-black field: a customer could not see where
+   the mouse was over the caption. A white I-beam with a black edge reads on
+   any background. Dark theme only; light keeps the system pointer.
+   ═══════════════════════════════════════════════════════════════════════════ */
+body.upload-php:not(.dy-ml-light):not(.dy-theme-light) :is(input[type=text], input[type=search], input[type=url], input[type=email], input[type=number], input:not([type]), textarea):not([readonly]):not([disabled]),
+body.post-type-attachment:not(.dy-ml-light):not(.dy-theme-light) :is(input[type=text], input[type=url], input:not([type]), textarea):not([readonly]):not([disabled]),
+body.dy-shell:not(.dy-ml-light):not(.dy-theme-light) :is(input[type=text], input[type=search], input[type=url], input[type=email], input[type=number], input:not([type]), textarea):not([readonly]):not([disabled]),
+body:not(.dy-ml-light):not(.dy-theme-light) .media-modal.dy-ml-modal :is(input[type=text], input[type=search], input[type=url], input[type=email], input[type=number], input:not([type]), textarea):not([readonly]):not([disabled]),
+body:not(.dy-ml-light):not(.dy-theme-light) .dy-dialog :is(input[type=text], input:not([type]), textarea):not([readonly]):not([disabled]) {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='24' viewBox='0 0 16 24'%3E%3Cpath d='M5 3h6M5 21h6M8 3v18' fill='none' stroke='%23000' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M5 3h6M5 21h6M8 3v18' fill='none' stroke='%23fff' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") 8 12, text;
+}

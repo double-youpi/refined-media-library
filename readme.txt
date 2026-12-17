@@ -4,7 +4,7 @@ Tags: media library organizer, media folders, folders, media library, webp
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 0.3.27
+Stable tag: 0.3.28
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -143,6 +143,16 @@ Privacy policy: https://doubleyoupi.com/privacy
 
 == Changelog ==
 
+= 0.3.28 =
+* New: a folder you move is shown where it landed: its parent opens, it lights up for a moment, and a message says where it went, with an Undo button. The same goes for "Move to...".
+* New: a folder that holds subfolders lists them above the grid, one click away. A parent whose files all sit in subfolders no longer looks empty.
+* Fix: dropping a folder on "Show all media" no longer leaves WordPress's "Drop files to upload" window over the whole screen.
+* Fix: a move or a rename can no longer put two folders of the same name side by side (creating one already refused it), and the message says why, in your language.
+* Fix: in "Move to...", subfolders are indented under their parent, and a long list scrolls instead of leaving the screen.
+* Fix: deleting a folder keeps its subfolders where it was in the list.
+* Tweak: a fade at the edge of the folder list shows that more folders are hidden below or above.
+* Fix: in the dark theme, the mouse pointer over a text field (title, alt text, caption, search) is light, so it no longer vanishes on the dark field.
+
 = 0.3.27 =
 * New: the library takes the colour of the admin colour scheme chosen in your profile (Blue, Coffee, Midnight...). With the default scheme, it keeps its violet. With Refined Admin Dashboard, its accent colour still wins.
 * Fix: the "Report or suggest" button follows the accent colour.
@@ -163,12 +173,12 @@ Privacy policy: https://doubleyoupi.com/privacy
 * Fix: right-to-left languages (Arabic, Hebrew, Persian): the folder panel runs along the menu on the right, the detail panel opens on the left, and both resize in the right direction.
 * Fix: keyboard focus is visible on the settings cards and in the media library's search and filters; the hidden "Add Media File" button no longer takes the focus.
 
-= 0.3.22 =
-* Faster: the plugin's settings are read with WordPress's own settings in one database query, instead of separate queries on every page, the public site included.
-
 The complete history is in changelog.txt, in the plugin folder, and on GitHub: https://github.com/double-youpi/refined-media-library
 
 == Upgrade Notice ==
+
+= 0.3.28 =
+Folders are easier to find again after a move, with Undo; a parent folder lists its subfolders.
 
 = 0.3.27 =
 The library follows your profile's admin colour scheme.
@@ -184,6 +194,3 @@ Welcome notices stay out of the folder column.
 
 = 0.3.23 =
 Right-to-left languages and visible keyboard focus.
-
-= 0.3.22 =
-Fewer database queries on every page.

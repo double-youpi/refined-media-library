@@ -106,6 +106,12 @@ Media files won’t be deleted, they will simply be removed from this collection
 			'folderDeleteFailed'      => __( 'Could not delete folder', 'doubleyoupi-refined-media-library' ),
 			'collectionDeleteFailed'  => __( 'Could not delete collection', 'doubleyoupi-refined-media-library' ),
 			'folderMoveFailed'        => __( 'Move failed', 'doubleyoupi-refined-media-library' ),
+			/* translators: 1: folder name, 2: name of the folder it was moved into. */
+			'folderMovedInto'         => __( '“%1$s” moved into “%2$s”', 'doubleyoupi-refined-media-library' ),
+			/* translators: %s: folder name. */
+			'folderMovedTop'          => __( '“%s” moved to the top level', 'doubleyoupi-refined-media-library' ),
+			'undo'                    => __( 'Undo', 'doubleyoupi-refined-media-library' ),
+			'subfolders'              => __( 'Subfolders', 'doubleyoupi-refined-media-library' ),
 			'collectionAddFailed'     => __( 'Add failed', 'doubleyoupi-refined-media-library' ),
 			'folderFallback'          => __( 'folder', 'doubleyoupi-refined-media-library' ),
 			'collectionFallback'      => __( 'collection', 'doubleyoupi-refined-media-library' ),

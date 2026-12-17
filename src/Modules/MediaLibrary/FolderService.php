@@ -234,11 +234,26 @@ final class FolderService {
 		if ( ! self::exists( $folder_id ) ) {
 			return new \WP_Error( 'doubleyoupi_folder_invalid', __( 'Something went wrong. Please try again.', 'doubleyoupi-refined-media-library' ) );
 		}
+		$term     = get_term( $folder_id, FolderTaxonomy::TAXONOMY );
+		$parent   = $term instanceof \WP_Term ? (int) $term->parent : 0;
+		$siblings = self::sibling_ids( $parent );
+		$children = self::sibling_ids( $folder_id );
+
 		$result = wp_delete_term( $folder_id, FolderTaxonomy::TAXONOMY );
 		if ( is_wp_error( $result ) ) {
 			return $result;
 		}
-		return $result ? true : new \WP_Error( 'doubleyoupi_folder_delete', __( 'Could not delete folder.', 'doubleyoupi-refined-media-library' ) );
+		if ( ! $result ) {
+			return new \WP_Error( 'doubleyoupi_folder_delete', __( 'Could not delete folder.', 'doubleyoupi-refined-media-library' ) );
+		}
+		// WordPress moves the subfolders up a level; they take the deleted
+		// folder's place instead of landing anywhere in the order (RML 0.3.28).
+		if ( $children ) {
+			$index = array_search( $folder_id, $siblings, true );
+			array_splice( $siblings, false === $index ? count( $siblings ) : (int) $index, false === $index ? 0 : 1, $children );
+			self::write_order( $siblings );
+		}
+		return true;
 	}
 
 	/**
@@ -272,7 +287,7 @@ final class FolderService {
 		return true;
 	}
 
-	private static function duplicate_error(): \WP_Error {
+	public static function duplicate_error(): \WP_Error {
 		return new \WP_Error(
 			'doubleyoupi_folder_duplicate',
 			__( 'A folder or collection with this name already exists here.', 'doubleyoupi-refined-media-library' )

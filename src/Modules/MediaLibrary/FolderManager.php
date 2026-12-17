@@ -619,8 +619,16 @@ class FolderManager extends AbstractModule {
 		$term_id = (int) $request->get_param( 'id' );
 		$args    = [];
 
+		$term = get_term( $term_id, FolderTaxonomy::TAXONOMY );
+		if ( ! $term instanceof \WP_Term ) {
+			return new \WP_REST_Response( [ 'message' => __( 'Something went wrong. Please try again.', 'doubleyoupi-refined-media-library' ) ], 404 );
+		}
+		$name   = html_entity_decode( $term->name, ENT_QUOTES, 'UTF-8' );
+		$parent = (int) $term->parent;
+
 		if ( $request->has_param( 'name' ) ) {
 			$args['name'] = (string) $request->get_param( 'name' );
+			$name         = $args['name'];
 		}
 		if ( $request->has_param( 'parent_id' ) ) {
 			$parent_id = (int) $request->get_param( 'parent_id' );
@@ -631,6 +639,12 @@ class FolderManager extends AbstractModule {
 				);
 			}
 			$args['parent'] = $parent_id;
+			$parent         = $parent_id;
+		}
+		// Two folders of the same name side by side cannot be told apart. The
+		// creation refused it; a rename or a move let it through (RML 0.3.28).
+		if ( $args && FolderService::sibling_name_exists( $name, $parent, $term_id ) ) {
+			return new \WP_REST_Response( [ 'message' => FolderService::duplicate_error()->get_error_message() ], 422 );
 		}
 
 		if ( ! empty( $args ) ) {
@@ -668,6 +682,15 @@ class FolderManager extends AbstractModule {
 			}
 		}
 
+		// Same rule as a rename: no two folders of one name side by side.
+		foreach ( $ids as $id ) {
+			$term = get_term( $id, FolderTaxonomy::TAXONOMY );
+			if ( $term instanceof \WP_Term && (int) $term->parent !== $parent_id
+				&& FolderService::sibling_name_exists( html_entity_decode( $term->name, ENT_QUOTES, 'UTF-8' ), $parent_id, $id ) ) {
+				return new \WP_REST_Response( [ 'message' => FolderService::duplicate_error()->get_error_message() ], 422 );
+			}
+		}
+
 		foreach ( $ids as $index => $id ) {
 			$term = get_term( $id, FolderTaxonomy::TAXONOMY );
 			if ( ! $term || is_wp_error( $term ) ) {
@@ -684,9 +707,10 @@ class FolderManager extends AbstractModule {
 
 	public function rest_delete_folder( \WP_REST_Request $request ): \WP_REST_Response {
 		$term_id = (int) $request->get_param( 'id' );
-		$result  = wp_delete_term( $term_id, FolderTaxonomy::TAXONOMY );
+		// Through the service: the subfolders keep the deleted folder's place.
+		$result = FolderService::delete( $term_id );
 
-		if ( is_wp_error( $result ) || $result === false ) {
+		if ( is_wp_error( $result ) ) {
 			return new \WP_REST_Response( [ 'message' => __( 'Could not delete folder.', 'doubleyoupi-refined-media-library' ) ], 422 );
 		}
 

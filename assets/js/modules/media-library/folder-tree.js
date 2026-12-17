@@ -1401,12 +1401,13 @@
 		 * when the Folders section is switched off.
 		 */
 		loadPanelCounts();
-		if ( ! foldersEnabled ) { return; }
-		window.fetch( restBase, { headers: { 'X-WP-Nonce': nonce } } )
+		if ( ! foldersEnabled ) { return Promise.resolve(); }
+		return window.fetch( restBase, { headers: { 'X-WP-Nonce': nonce } } )
 			.then( function ( r ) { return r.json(); } )
 			.then( function ( tree ) {
 				dyState.folders = flattenTree( tree );
 				renderTree( tree );
+				renderSubfolderStrip();
 			} )
 			.catch( function () {
 				$( '#dy-folder-tree' ).html( '<p class="dy-panel-empty">' + esc( i18n.couldNotLoadFolders ) + '</p>' );
@@ -1416,7 +1417,7 @@
 	function flattenTree( nodes, result ) {
 		result = result || [];
 		( nodes || [] ).forEach( function ( n ) {
-			result.push( { id: n.id, name: n.name, parent: n.parent } );
+			result.push( { id: n.id, name: n.name, parent: n.parent, count: n.count } );
 			if ( n.children && n.children.length ) { flattenTree( n.children, result ); }
 		} );
 		return result;
@@ -1435,7 +1436,21 @@
 
 		markFolderActive( dyState.currentFolder );
 		markShowAllActive();
+		syncTreeFade();
 	}
+
+	// The folder list scrolls on its own, and an overlay scrollbar shows
+	// nothing at rest: a fade on the edge says more folders are there (RML 0.3.28).
+	function syncTreeFade() {
+		var t = document.getElementById( 'dy-folder-tree' );
+		if ( ! t ) { return; }
+		t.classList.toggle( 'dy-tree--more-below', t.scrollTop + t.clientHeight < t.scrollHeight - 2 );
+		t.classList.toggle( 'dy-tree--more-above', t.scrollTop > 2 );
+	}
+	document.addEventListener( 'scroll', function ( e ) {
+		if ( e.target && e.target.id === 'dy-folder-tree' ) { syncTreeFade(); }
+	}, true );
+	window.addEventListener( 'resize', syncTreeFade );
 
 	function markShowAllActive() {
 		var isAll     = dyState.currentFolder === 0  && dyState.currentCollection === null;
@@ -1510,6 +1525,7 @@
 		var wasOpen = $( this ).hasClass( 'is-open' );
 		$( this ).toggleClass( 'is-open', ! wasOpen );
 		$kids.toggle( ! wasOpen );
+		syncTreeFade();
 	} );
 
 	function selectFolder( id ) {
@@ -1526,6 +1542,104 @@
 		markCollectionActive( null );
 		refreshAttachments();
 		patchViewSwitchLinks();
+		renderSubfolderStrip();
+	}
+
+	/*
+	 * A folder shows only its own files. Opened, a parent whose files all sit
+	 * in subfolders looked empty, and a folder dropped into it looked lost
+	 * (customer report, 17/12/2026). Its subfolders are listed above the
+	 * grid, one click away (RML 0.3.28). Grid view only: the list view is
+	 * a server page with its own layout.
+	 */
+	function renderSubfolderStrip() {
+		$( '.dy-subfolders' ).remove();
+		var id = dyState.currentFolder;
+		if ( ! foldersEnabled || ! ( id > 0 ) || dyState.currentCollection !== null || isListMode() ) { return; }
+		var kids = ( dyState.folders || [] ).filter( function ( f ) { return f.parent === id; } );
+		if ( ! kids.length ) { return; }
+		var $anchor = $( '.attachments-browser .attachments-wrapper' ).first();
+		if ( ! $anchor.length ) { return; }
+		var $strip = $( '<nav class="dy-subfolders"></nav>' ).attr( 'aria-label', i18n.subfolders );
+		$strip.append( $( '<span class="dy-subfolders__label"></span>' ).text( i18n.subfolders ) );
+		kids.forEach( function ( f ) {
+			var $b = $( '<button type="button" class="dy-subfolders__item"></button>' ).attr( 'data-id', f.id );
+			$b.append( '<span class="dashicons dashicons-category" aria-hidden="true"></span>' );
+			$b.append( $( '<span class="dy-subfolders__name"></span>' ).text( f.name ) );
+			$b.append( $( '<span class="dy-subfolders__count"></span>' ).text( f.count || 0 ) );
+			$strip.append( $b );
+		} );
+		$anchor.prepend( $strip );
+	}
+	$( document ).on( 'click', '.dy-subfolders__item', function () {
+		var id = parseInt( $( this ).attr( 'data-id' ), 10 );
+		selectFolder( id );
+		revealFolder( id, false );
+	} );
+
+	// Open every ancestor of a folder, bring it into view inside the list
+	// and, after a move, light it up for a moment.
+	function revealFolder( id, flash ) {
+		var byId = {};
+		( dyState.folders || [] ).forEach( function ( f ) { byId[ f.id ] = f; } );
+		for ( var p = byId[ id ] ? byId[ id ].parent : 0; p > 0 && byId[ p ]; p = byId[ p ].parent ) {
+			$( '.dy-folder-children[data-parent="' + p + '"]' ).show();
+			$( '.dy-folder-toggle[data-id="' + p + '"]' ).addClass( 'is-open' );
+		}
+		var el = document.querySelector( '#dy-folder-tree .dy-folder-item[data-id="' + id + '"]' );
+		if ( ! el ) { return; }
+		el.scrollIntoView( { block: 'nearest' } );
+		syncTreeFade();
+		if ( flash ) {
+			el.classList.remove( 'dy-folder-flash' );
+			void el.offsetWidth; // restart the animation
+			el.classList.add( 'dy-folder-flash' );
+			setTimeout( function () { el.classList.remove( 'dy-folder-flash' ); }, 1800 );
+		}
+	}
+
+	function folderName( id ) {
+		var f = ( dyState.folders || [] ).filter( function ( x ) { return x.id === id; } )[ 0 ];
+		return f ? f.name : '';
+	}
+
+	/*
+	 * After a move: show where the folder went, say it, offer to undo.
+	 * `undo` = the parent and sibling order it left.
+	 */
+	function afterFolderMove( folderId, parentId, undo ) {
+		return loadFolderTree().then( function () {
+			revealFolder( folderId, true );
+			var name = folderName( folderId );
+			var msg  = parentId > 0
+				? fmt( i18n.folderMovedInto, name, folderName( parentId ) )
+				: fmt( i18n.folderMovedTop, name );
+			showToast( msg, 'success', {
+				label: i18n.undo,
+				onClick: function () {
+					sendFolderOrder( undo.parent, undo.ids ).then( function ( ok ) {
+						if ( ok ) { loadFolderTree().then( function () { revealFolder( folderId, true ); } ); }
+					} );
+				}
+			} );
+		} );
+	}
+
+	// POST the order of one sibling group; resolves true, or shows the
+	// server's reason (a name already taken, a cycle) and resolves false.
+	function sendFolderOrder( parentId, ids ) {
+		return apiFetch( restBase + '/reorder', 'POST', { parent_id: parentId, ids: ids } )
+			.then( function ( res ) {
+				if ( res && res.reordered ) { return true; }
+				showToast( ( res && res.message ) || i18n.folderMoveFailed, 'error' );
+				loadFolderTree();
+				return false;
+			} )
+			.catch( function () {
+				showToast( i18n.folderMoveFailed, 'error' );
+				loadFolderTree();
+				return false;
+			} );
 	}
 
 	// ── Folder drag: re-parent (drop INTO) + reorder (drop BETWEEN) ────────────
@@ -1604,13 +1718,22 @@
 		}, 700 );
 	}
 
-	function persistFolderReorder( parentId, ids ) {
-		apiFetch( restBase + '/reorder', 'POST', { parent_id: parentId, ids: ids } )
-			.then( function () { loadFolderTree(); } )
-			.catch( function () {
-				showToast( i18n.folderMoveFailed || 'Move failed', 'error' );
-				loadFolderTree();
-			} );
+	// `draggedId`: the folder the gesture moved. Leaving its parent, it is
+	// revealed and announced, with an undo (RML 0.3.28); a reorder among
+	// its own siblings just redraws.
+	function persistFolderReorder( parentId, ids, draggedId ) {
+		var undo = null;
+		if ( draggedId ) {
+			var el   = document.querySelector( '#dy-folder-tree .dy-folder-item[data-id="' + draggedId + '"]' );
+			var from = el ? folderParentOf( el ) : parentId;
+			if ( from !== parentId ) {
+				undo = { parent: from, ids: childFolderItems( from ).map( idOf ) };
+			}
+		}
+		sendFolderOrder( parentId, ids ).then( function ( ok ) {
+			if ( ! ok ) { return; }
+			if ( undo ) { afterFolderMove( draggedId, parentId, undo ); } else { loadFolderTree(); }
+		} );
 	}
 
 	function applyFolderMove( draggedId, target, intent ) {
@@ -1627,7 +1750,7 @@
 			var insertAt = intent === 'before' ? ti : ti + 1;
 			ids.splice( insertAt < 0 ? ids.length : insertAt, 0, draggedId );
 		}
-		persistFolderReorder( newParent, ids );
+		persistFolderReorder( newParent, ids, draggedId );
 	}
 
 	$( document ).on( 'mouseenter', '#dy-folder-tree .dy-folder-item', function () {
@@ -1654,7 +1777,21 @@
 	// triggers loadFolderTree(), which re-renders the panel, so clearing here
 	// guarantees the dragged item's faded state is reset even if dragend is
 	// missed when its element is replaced.
+	// WordPress's "Drop files to upload" window (media-views UploaderWindow)
+	// opens on any dragover. On a drop of ours it gets "enter" then "leave" in
+	// the same instant; its show() sets the opacity in a deferred call, which
+	// lands after hide() and leaves the window over the whole screen, blocking
+	// every click (RML 0.3.28). Once the dust settles, put it back in
+	// WordPress's own hidden state: opacity 0 and display none, which its next
+	// show() undoes for a real file drag.
+	function resetWpDropzone() {
+		setTimeout( function () {
+			$( '.uploader-window' ).css( 'opacity', 0 ).hide();
+		}, 120 );
+	}
+
 	function endFolderDrag() {
+		resetWpDropzone();
 		clearFolderDropIndicator();
 		if ( folderDrag && folderDrag.el ) { folderDrag.el.classList.remove( 'dy-folder-dragging' ); }
 		folderDrag = null;
@@ -1701,7 +1838,7 @@
 		e.stopPropagation();
 		var ids = childFolderItems( 0 ).map( idOf ).filter( function ( x ) { return x !== folderDrag.id; } );
 		ids.push( folderDrag.id );
-		persistFolderReorder( 0, ids );
+		persistFolderReorder( 0, ids, folderDrag.id );
 		endFolderDrag();
 	} );
 
@@ -1802,6 +1939,7 @@
 			b.setAttribute( 'role', 'menuitem' );
 			b.innerHTML = '<span class="dy-ctx-menu__icon dashicons dashicons-' + it.icon + '"></span>' +
 				'<span class="dy-ctx-menu__label">' + esc( it.label ) + '</span>';
+			if ( it.depth ) { b.style.paddingInlineStart = ( 10 + it.depth * 16 ) + 'px'; }
 			b.addEventListener( 'click', function ( ev ) { ev.stopPropagation(); closeContextMenu(); it.onClick(); } );
 			menu.appendChild( b );
 		} );
@@ -1852,10 +1990,12 @@
 		return out;
 	}
 
+	// "Move to…": last among the destination's subfolders, like a drop into
+	// it, with the same checks, reveal and undo.
 	function moveFolderTo( folderId, parentId ) {
-		apiFetch( restBase + '/' + folderId, 'PUT', { parent_id: parentId } )
-			.then( function () { loadFolderTree(); } )
-			.catch( function () { showToast( i18n.folderMoveFailed || 'Move failed', 'error' ); } );
+		var ids = childFolderItems( parentId ).map( idOf ).filter( function ( x ) { return x !== folderId; } );
+		ids.push( folderId );
+		persistFolderReorder( parentId, ids, folderId );
 	}
 
 	function openMovePicker( folderId, x, y ) {
@@ -1872,8 +2012,9 @@
 		( function walk( parent, depth ) {
 			( byParent[ parent ] || [] ).forEach( function ( f ) {
 				if ( exclude[ f.id ] ) { return; } // skip self/descendants (and their subtree)
-				var indent = depth > 0 ? new Array( depth + 1 ).join( ' ' ) : '';
-				items.push( { label: indent + f.name, icon: 'category', onClick: function () { moveFolderTo( folderId, f.id ); } } );
+				// Indented by depth (a single no-break space per level hardly
+				// showed: two "March" under two years looked alike, RML 0.3.28).
+				items.push( { label: f.name, depth: depth, icon: 'category', onClick: function () { moveFolderTo( folderId, f.id ); } } );
 				walk( f.id, depth + 1 );
 			} );
 		} )( 0, 0 );
@@ -2140,6 +2281,7 @@
 		// Brute-force hide WP uploader window if it sneaked in (plupload sometimes
 		// shows the overlay despite our preventDefault, because it's hooked at
 		// document level too — race condition between handlers).
+		resetWpDropzone();
 		setTimeout( function () {
 			$( '.uploader-window, .uploader-window-content' ).hide();
 		}, 0 );
@@ -2724,6 +2866,9 @@
 
 	function apiFetch( url, method, body ) {
 		var opts = { method: method, headers: { 'X-WP-Nonce': nonce } };
+		// Server messages (a name already taken…) in the user's language, not
+		// the site's: WordPress's REST API answers in the site locale otherwise.
+		url += ( url.indexOf( '?' ) === -1 ? '?' : '&' ) + '_locale=user';
 		if ( body ) {
 			opts.headers[ 'Content-Type' ] = 'application/json';
 			opts.body = JSON.stringify( body );
@@ -2739,13 +2884,25 @@
 	 * Toast notification — variants : 'success' (default, blue), 'warning' (orange),
 	 * 'mixed' (purple), 'error' (red). Slides in from bottom, auto-dismiss 2.8s.
 	 */
-	function showToast( message, variant ) {
+	function showToast( message, variant, action ) {
 		var $existing = $( '.dy-toast' );
 		$existing.remove();
 
-		var $toast = $( '<div class="dy-toast"></div>' )
+		var $toast = $( '<div class="dy-toast" role="status"></div>' )
 			.addClass( 'dy-toast--' + ( variant || 'success' ) )
 			.text( message );
+		// An action (Undo) keeps the toast up longer and takes clicks.
+		if ( action ) {
+			$toast.addClass( 'dy-toast--action' );
+			$( '<button type="button" class="dy-toast__action"></button>' )
+				.text( action.label )
+				.on( 'click', function () {
+					$toast.removeClass( 'dy-toast--visible' );
+					setTimeout( function () { $toast.remove(); }, 300 );
+					action.onClick();
+				} )
+				.appendTo( $toast );
+		}
 		$( 'body' ).append( $toast );
 
 		// Force reflow then animate in
@@ -2756,7 +2913,7 @@
 		setTimeout( function () {
 			$toast.removeClass( 'dy-toast--visible' );
 			setTimeout( function () { $toast.remove(); }, 300 );
-		}, 2800 );
+		}, action ? 7000 : 2800 );
 	}
 	window.doubleyoupiShowToast = showToast;
 
