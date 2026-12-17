@@ -8,7 +8,7 @@ Stable tag: 0.3.28
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-A media library organizer for WordPress: nested folders by drag and drop, collections, duplicate and unused file cleanup, WebP/AVIF on upload.
+A media library organizer for WordPress: media folders by drag and drop, collections, duplicate and unused file cleanup, WebP/AVIF on upload.
 
 == Description ==
 
