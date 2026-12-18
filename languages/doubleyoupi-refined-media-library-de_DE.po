@@ -3,7 +3,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/doubleyoupi-"
 "refined-media-library\n"
-"POT-Creation-Date: 2026-12-17T14:25:43+00:00\n"
+"POT-Creation-Date: 2026-12-18T15:29:43+00:00\n"
 "Language: de_DE\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 
@@ -96,7 +96,7 @@ msgstr ""
 #: src/Admin/Feedback.php:217 src/Admin/Feedback.php:225
 #: src/Admin/Feedback.php:350 src/Admin/Feedback.php:411
 #: src/Admin/OverviewPage.php:680
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:143
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:157
 msgid "Close"
 msgstr "Schließen"
 
@@ -193,7 +193,7 @@ msgid "or paste an image here (Ctrl/Cmd + V)"
 msgstr "oder ein Bild hier einfügen (Strg/Cmd + V)"
 
 #: src/Admin/Feedback.php:379
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:171
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:185
 msgid "Remove"
 msgstr "Entfernen"
 
@@ -488,12 +488,12 @@ msgid "In the suite"
 msgstr "In der Suite"
 
 #: src/Admin/OverviewPage.php:689
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:141
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:155
 msgid "Previous"
 msgstr "Zurück"
 
 #: src/Admin/OverviewPage.php:691
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:142
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:156
 msgid "Next"
 msgstr "Weiter"
 
@@ -642,7 +642,7 @@ msgstr "In Ordner verschieben …"
 msgid "Add to collection…"
 msgstr "Zur Sammlung hinzufügen …"
 
-#: src/Modules/MediaLibrary/FolderManager.php:624
+#: src/Modules/MediaLibrary/FolderManager.php:637
 #: src/Modules/MediaLibrary/FolderService.php:151
 #: src/Modules/MediaLibrary/FolderService.php:154
 #: src/Modules/MediaLibrary/FolderService.php:180
@@ -657,22 +657,22 @@ msgstr "Zur Sammlung hinzufügen …"
 msgid "Something went wrong. Please try again."
 msgstr "Etwas ist schiefgelaufen. Bitte versuche es erneut."
 
-#: src/Modules/MediaLibrary/FolderManager.php:637
-#: src/Modules/MediaLibrary/FolderManager.php:679
+#: src/Modules/MediaLibrary/FolderManager.php:650
+#: src/Modules/MediaLibrary/FolderManager.php:698
 #: src/Modules/MediaLibrary/FolderService.php:202
 msgid "A folder cannot be moved into itself or one of its subfolders."
 msgstr ""
 "Ein Ordner kann nicht in sich selbst oder einen seiner Unterordner "
 "verschoben werden."
 
-#: src/Modules/MediaLibrary/FolderManager.php:714
+#: src/Modules/MediaLibrary/FolderManager.php:733
 #: src/Modules/MediaLibrary/FolderService.php:247
 msgid "Could not delete folder."
 msgstr "Ordner konnte nicht gelöscht werden."
 
 #: src/Modules/MediaLibrary/FolderManagerI18n.php:35
-#: src/Modules/MediaLibrary/FolderTaxonomy.php:61
-#: src/Modules/MediaLibrary/FolderTaxonomy.php:63
+#: src/Modules/MediaLibrary/FolderTaxonomy.php:90
+#: src/Modules/MediaLibrary/FolderTaxonomy.php:92
 #: src/Modules/MediaLibrary/Settings.php:297
 msgid "Folders"
 msgstr "Ordner"
@@ -710,13 +710,13 @@ msgid "Delete this folder? Media files will not be deleted."
 msgstr "Diesen Ordner löschen? Die Mediendateien werden nicht gelöscht."
 
 #: src/Modules/MediaLibrary/FolderManagerI18n.php:44
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:168
-#: src/Modules/MediaLibrary/FolderTaxonomy.php:195
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:182
+#: src/Modules/MediaLibrary/FolderTaxonomy.php:224
 msgid "No folder"
 msgstr "Kein Ordner"
 
 #: src/Modules/MediaLibrary/FolderManagerI18n.php:45
-#: src/Modules/MediaLibrary/FolderTaxonomy.php:194
+#: src/Modules/MediaLibrary/FolderTaxonomy.php:223
 msgid "All folders"
 msgstr "Alle Ordner"
 
@@ -801,7 +801,7 @@ msgid "Create"
 msgstr "Erstellen"
 
 #: src/Modules/MediaLibrary/FolderManagerI18n.php:78
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:175
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:189
 msgid "Delete"
 msgstr "Löschen"
 
@@ -917,316 +917,367 @@ msgid "Subfolders"
 msgstr "Unterordner"
 
 #: src/Modules/MediaLibrary/FolderManagerI18n.php:115
+msgid "Include subfolder media"
+msgstr "Medien aus Unterordnern einbeziehen"
+
+#. translators: %d: number of subfolders whose media are shown too.
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:117
+#, php-format
+msgid "With media from %d subfolder"
+msgstr "Mit Medien aus %d Unterordner"
+
+#. translators: %d: number of subfolders whose media are shown too.
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:119
+#, php-format
+msgid "With media from %d subfolders"
+msgstr "Mit Medien aus %d Unterordnern"
+
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:120
+msgid "PDF document"
+msgstr "PDF-Dokument"
+
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:121
+msgid "Document"
+msgstr "Dokument"
+
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:122
+msgid "Spreadsheet"
+msgstr "Tabelle"
+
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:123
+msgid "Presentation"
+msgstr "Präsentation"
+
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:124
+msgid "Text"
+msgstr "Text"
+
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:125
+msgid "Archive"
+msgstr "Archiv"
+
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:126
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:218
+msgid "Audio"
+msgstr "Audio"
+
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:127
+msgid "Video"
+msgstr "Video"
+
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:128
+#: src/Modules/MediaLibrary/OrphanAdminPage.php:159
+#: src/Modules/MediaLibrary/OrphanAdminPage.php:208
+msgid "File"
+msgstr "Datei"
+
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:129
 msgid "Add failed"
 msgstr "Hinzufügen fehlgeschlagen"
 
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:116
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:130
 msgid "folder"
 msgstr "Ordner"
 
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:117
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:131
 msgid "collection"
 msgstr "Sammlung"
 
 #. translators: %s: folder name.
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:120
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:134
 #, php-format
 msgid "1 file moved to “%s”"
 msgstr "1 Datei verschoben nach „%s“"
 
 #. translators: %1$d: number of files; %2$s: folder name.
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:122
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:136
 #, php-format
 msgid "%1$d files moved to “%2$s”"
 msgstr "%1$d Dateien verschoben nach „%2$s“"
 
 #. translators: %s: collection name.
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:124
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:138
 #, php-format
 msgid "1 file added to “%s”"
 msgstr "1 Datei hinzugefügt zu „%s“"
 
 #. translators: %1$d: number of files; %2$s: collection name.
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:126
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:140
 #, php-format
 msgid "%1$d files added to “%2$s”"
 msgstr "%1$d Dateien hinzugefügt zu „%2$s“"
 
 #. translators: %s: collection name.
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:128
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:142
 #, php-format
 msgid "Already in “%s”"
 msgstr "Bereits in „%s“"
 
 #. translators: %s: collection name.
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:130
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:144
 #, php-format
 msgid "All already in “%s”"
 msgstr "Alle bereits in „%s“"
 
 #. translators: %1$d: number of files moved; %2$d: number already present.
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:132
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:146
 #, php-format
 msgid "%1$d moved, %2$d already present"
 msgstr "%1$d verschoben, %2$d bereits vorhanden"
 
 #. translators: %1$d: number of files added; %2$d: number already present.
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:134
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:148
 #, php-format
 msgid "%1$d added, %2$d already present"
 msgstr "%1$d hinzugefügt, %2$d bereits vorhanden"
 
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:137
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:139
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:151
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:153
 msgid "Loading…"
 msgstr "Wird geladen …"
 
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:138
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:152
 msgid "Loading details…"
 msgstr "Details werden geladen …"
 
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:140
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:154
 msgid "Loading error."
 msgstr "Ladefehler."
 
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:144
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:158
 msgid "Drag to resize"
 msgstr "Ziehen zum Skalieren"
 
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:145
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:159
 msgid "View full size"
 msgstr "In voller Größe ansehen"
 
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:147
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:161
 msgid "Information"
 msgstr "Information"
 
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:148
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:162
 msgid "Date"
 msgstr "Datum"
 
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:149
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:163
 #: src/Modules/MediaLibrary/OrphanAdminPage.php:160
 msgid "Type"
 msgstr "Typ"
 
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:150
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:164
 msgid "Dimensions"
 msgstr "Abmessungen"
 
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:151
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:165
 #: src/Modules/MediaLibrary/OrphanAdminPage.php:161
 msgid "Size"
 msgstr "Größe"
 
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:152
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:166
 msgid "Alternative text"
 msgstr "Alternativer Text"
 
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:153
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:167
 msgid "Describe the image for accessibility…"
 msgstr "Beschreibe das Bild für die Barrierefreiheit …"
 
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:154
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:168
 msgid "Title"
 msgstr "Titel"
 
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:158
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:172
 msgid "Caption"
 msgstr "Beschriftung"
 
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:159
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:173
 msgid "Description"
 msgstr "Beschreibung"
 
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:162
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:176
 msgid "You can view this file but not edit it."
 msgstr "Sie können diese Datei ansehen, aber nicht bearbeiten."
 
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:163
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:177
 msgid "File URL"
 msgstr "Datei-URL"
 
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:164
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:178
 msgid "Copy"
 msgstr "Kopieren"
 
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:165
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:179
 msgid "Copied!"
 msgstr "Kopiert!"
 
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:167
-#: src/Modules/MediaLibrary/FolderTaxonomy.php:64
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:181
+#: src/Modules/MediaLibrary/FolderTaxonomy.php:93
 #: src/Modules/MediaLibrary/Migration/MigrationI18n.php:44
 msgid "Folder"
 msgstr "Ordner"
 
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:169
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:183
 msgid "+ Add to a collection"
 msgstr "+ Zu einer Sammlung hinzufügen"
 
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:170
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:184
 msgid "No collection"
 msgstr "Keine Sammlung"
 
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:173
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:187
 msgid "Save"
 msgstr "Speichern"
 
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:174
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:188
 msgid "Edit"
 msgstr "Bearbeiten"
 
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:176
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:190
 msgid "Saving…"
 msgstr "Speichern …"
 
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:177
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:191
 msgid "Saved ✓"
 msgstr "Gespeichert ✓"
 
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:178
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:192
 msgid "Error, try again"
 msgstr "Fehler, bitte erneut versuchen"
 
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:180
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:194
 msgid "Not used in content."
 msgstr "Nicht im Inhalt verwendet."
 
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:181
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:195
 msgid "(untitled)"
 msgstr "(ohne Titel)"
 
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:183
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:197
 msgid "Permanently delete this file? This action cannot be undone."
 msgstr ""
 "Diese Datei dauerhaft löschen? Diese Aktion kann nicht rückgängig gemacht "
 "werden."
 
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:184
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:198
 msgid "Could not delete this file."
 msgstr "Diese Datei konnte nicht gelöscht werden."
 
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:185
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:199
 msgid "Unsaved changes will be lost. Continue?"
 msgstr "Ungespeicherte Änderungen gehen verloren. Fortfahren?"
 
 #. translators: shown after the panel saved pending edits on its own when the user moved to another media file.
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:188
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:202
 msgid "Changes saved"
 msgstr "Änderungen gespeichert"
 
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:189
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:203
 msgid "Could not save your changes"
 msgstr "Ihre Änderungen konnten nicht gespeichert werden"
 
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:190
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:204
 msgid "You have unsaved changes"
 msgstr "Sie haben ungespeicherte Änderungen"
 
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:196
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:210
 msgid "B"
 msgstr "B"
 
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:197
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:211
 msgid "KB"
 msgstr "kB"
 
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:198
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:212
 msgid "MB"
 msgstr "MB"
 
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:201
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:215
 msgid "All types"
 msgstr "Alle Typen"
 
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:202
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:216
 msgid "Images"
 msgstr "Bilder"
 
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:203
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:217
 msgid "Videos"
 msgstr "Videos"
 
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:204
-msgid "Audio"
-msgstr "Audio"
-
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:205
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:219
 msgid "Documents"
 msgstr "Dokumente"
 
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:206
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:220
 msgid "SVG"
 msgstr "SVG"
 
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:207
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:221
 msgid "Mine"
 msgstr "Meine"
 
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:210
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:224
 msgid "Search"
 msgstr "Suchen"
 
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:213
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:227
 msgid "No media selected."
 msgstr "Keine Medien ausgewählt."
 
 #. translators: %d: number of selected media files.
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:217
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:231
 #, php-format
 msgid "Edit metadata (%d)"
 msgstr "Metadaten bearbeiten (%d)"
 
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:218
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:232
 msgid "Bulk edit"
 msgstr "Sammelbearbeitung"
 
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:219
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:233
 msgid "1 file selected"
 msgstr "1 Datei ausgewählt"
 
 #. translators: %d: number of selected media files.
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:221
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:235
 #, php-format
 msgid "%d files selected"
 msgstr "%d Dateien ausgewählt"
 
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:222
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:236
 msgid "Leave a field empty to keep each file’s existing value unchanged."
 msgstr "Lass ein Feld leer, um den vorhandenen Wert jeder Datei beizubehalten."
 
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:223
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:237
 msgid "Alt text"
 msgstr "Alternativtext"
 
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:224
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:238
 msgid "Describe the image…"
 msgstr "Beschreibe das Bild…"
 
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:225
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:239
 msgid "File title…"
 msgstr "Dateititel…"
 
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:226
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:240
 msgid "Apply to 1 file"
 msgstr "Auf 1 Datei anwenden"
 
 #. translators: %d: number of selected media files.
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:228
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:242
 #, php-format
 msgid "Apply to %d files"
 msgstr "Auf %d Dateien anwenden"
 
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:229
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:243
 msgid "Applying…"
 msgstr "Wird angewendet…"
 
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:230
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:244
 msgid "Retry"
 msgstr "Erneut versuchen"
 
-#: src/Modules/MediaLibrary/FolderManagerI18n.php:233
+#: src/Modules/MediaLibrary/FolderManagerI18n.php:247
 msgid "More fields"
 msgstr "Weitere Felder"
 
@@ -1235,19 +1286,19 @@ msgstr "Weitere Felder"
 msgid "A folder or collection with this name already exists here."
 msgstr "Ein Ordner oder eine Sammlung mit diesem Namen existiert hier bereits."
 
-#: src/Modules/MediaLibrary/FolderTaxonomy.php:65
+#: src/Modules/MediaLibrary/FolderTaxonomy.php:94
 msgid "Add folder"
 msgstr "Ordner hinzufügen"
 
-#: src/Modules/MediaLibrary/FolderTaxonomy.php:66
+#: src/Modules/MediaLibrary/FolderTaxonomy.php:95
 msgid "Edit folder"
 msgstr "Ordner bearbeiten"
 
-#: src/Modules/MediaLibrary/FolderTaxonomy.php:67
+#: src/Modules/MediaLibrary/FolderTaxonomy.php:96
 msgid "Update folder"
 msgstr "Ordner aktualisieren"
 
-#: src/Modules/MediaLibrary/FolderTaxonomy.php:68
+#: src/Modules/MediaLibrary/FolderTaxonomy.php:97
 msgid "No folders found"
 msgstr "Keine Ordner gefunden"
 
@@ -1562,11 +1613,6 @@ msgstr ""
 #: src/Modules/MediaLibrary/OrphanAdminPage.php:141
 msgid "Scan for unused media"
 msgstr "Nach unbenutzten Medien scannen"
-
-#: src/Modules/MediaLibrary/OrphanAdminPage.php:159
-#: src/Modules/MediaLibrary/OrphanAdminPage.php:208
-msgid "File"
-msgstr "Datei"
 
 #: src/Modules/MediaLibrary/OrphanAdminPage.php:162
 msgid "Uploaded"

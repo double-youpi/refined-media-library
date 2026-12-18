@@ -242,6 +242,7 @@ class FolderManager extends AbstractModule {
 					? admin_url( 'admin.php?page=doubleyoupi-media-library' )
 					: '',
 				'canManage'          => self::can_manage_folders() ? '1' : '0',
+				'deepView'           => FolderTaxonomy::deep_view() ? '1' : '0',
 				'currentUserId'      => get_current_user_id(),
 				// "Mine" filter button only makes sense when several people upload.
 				'mineFilter'         => $this->has_multiple_uploaders() ? '1' : '0',
@@ -257,6 +258,7 @@ class FolderManager extends AbstractModule {
 			'doubleyoupi-bulk-metadata' => 'bulk-metadata.js',
 			'doubleyoupi-media-filters' => 'media-filters.js',
 			'doubleyoupi-media-detail'  => 'media-detail.js',
+			'doubleyoupi-tile-decor'    => 'tile-decor.js',
 		] as $handle => $filename ) {
 			$path = Build::dir( __FILE__, 'assets/js/modules/media-library/' ) . $filename;
 			if ( file_exists( $path ) ) {
@@ -468,6 +470,17 @@ class FolderManager extends AbstractModule {
 			'permission_callback' => $perm,
 		] );
 
+		// The subfolders view: a person's own way of looking, so anyone who
+		// browses the library may set it, not only folder managers.
+		register_rest_route( self::REST_NS, '/media-folders/view', [
+			'methods'             => \WP_REST_Server::CREATABLE,
+			'callback'            => [ $this, 'rest_set_view' ],
+			'permission_callback' => static fn(): bool => current_user_can( 'upload_files' ),
+			'args'                => [
+				'deep' => [ 'type' => 'boolean', 'required' => true ],
+			],
+		] );
+
 		register_rest_route( self::REST_NS, '/media-folders/reorder', [
 			'methods'             => \WP_REST_Server::CREATABLE,
 			'callback'            => [ $this, 'rest_reorder_folders' ],
@@ -669,6 +682,12 @@ class FolderManager extends AbstractModule {
 	 * was elsewhere) and given an `order` equal to its index. Rejected wholesale
 	 * if any move would create a cycle.
 	 */
+	public function rest_set_view( \WP_REST_Request $request ): \WP_REST_Response {
+		$deep = (bool) $request->get_param( 'deep' );
+		update_user_meta( get_current_user_id(), FolderTaxonomy::META_DEEP_VIEW, $deep ? 1 : 0 );
+		return new \WP_REST_Response( [ 'deep' => $deep ], 200 );
+	}
+
 	public function rest_reorder_folders( \WP_REST_Request $request ): \WP_REST_Response {
 		$parent_id = (int) $request->get_param( 'parent_id' );
 		$ids       = array_map( 'intval', (array) $request->get_param( 'ids' ) );

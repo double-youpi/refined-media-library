@@ -32,6 +32,9 @@
 	// anyone who can upload. The server refuses anyway: this only avoids
 	// offering doors that answer 403.
 	var canManage          = doubleyoupiMediaFolders.canManage !== '0';
+	// Subfolders view: a parent folder shows its subfolders' media too, its
+	// count includes them. Kept per person on the server (RML 0.3.29).
+	var deepView           = doubleyoupiMediaFolders.deepView === '1';
 	var ajaxUrl            = doubleyoupiMediaFolders.ajaxUrl || '';
 	var enableNonce        = doubleyoupiMediaFolders.enableNonce || '';
 
@@ -60,6 +63,7 @@
 	 * Shared state — readable by media-detail.js and other scripts.
 	 */
 	window.doubleyoupiMediaState = window.doubleyoupiMediaState || {
+		deepView:          doubleyoupiMediaFolders.deepView === '1',
 		currentFolder:     0,
 		currentCollection: null,
 		folders:           [],
@@ -1248,6 +1252,26 @@
 	 *  │   └── #dy-collection-list (scrollable)
 	 *  └── .dy-rh-right             (resize handle, position absolute)
 	 */
+	// The subfolders view button, beside "+": for everyone who browses the
+	// library (it changes how one looks, not the folders).
+	function deepToggleHtml() {
+		if ( ! foldersEnabled ) { return ''; }
+		return '<button type="button" id="dy-deep-toggle" class="' + ( deepView ? 'is-on' : '' ) + '" aria-pressed="' + ( deepView ? 'true' : 'false' ) + '" title="' + esc( i18n.deepToggle ) + '" aria-label="' + esc( i18n.deepToggle ) + '">' +
+			'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 13 9 5 9-5"/><path d="m3 17.5 9 5 9-5" opacity=".55"/></svg>' +
+			'</button>';
+	}
+
+	$( document ).on( 'click', '#dy-deep-toggle', function () {
+		deepView = ! deepView;
+		dyState.deepView = deepView;
+		$( this ).toggleClass( 'is-on', deepView ).attr( 'aria-pressed', deepView ? 'true' : 'false' );
+		apiFetch( restBase + '/view', 'POST', { deep: deepView } ).then( function () {
+			if ( isListMode() ) { window.location.reload(); return; }
+			loadFolderTree();
+			refreshAttachments();
+		} );
+	} );
+
 	function buildPanel() {
 		// "+" add button only rendered when the section is enabled.
 		var addFolderBtn = foldersEnabled && canManage
@@ -1300,7 +1324,7 @@
 				// Folders section
 				'<div id="dy-folder-panel-header">' +
 					'<span class="dy-panel-label">' + esc( i18n.foldersLabel ) + '</span>' +
-					addFolderBtn +
+					'<span class="dy-panel-actions">' + deepToggleHtml() + addFolderBtn + '</span>' +
 				'</div>' +
 				'<div id="dy-folder-tree">' + folderTreeInit + '</div>' +
 
@@ -1405,6 +1429,7 @@
 		return window.fetch( restBase, { headers: { 'X-WP-Nonce': nonce } } )
 			.then( function ( r ) { return r.json(); } )
 			.then( function ( tree ) {
+				if ( deepView ) { addDeepCounts( tree ); }
 				dyState.folders = flattenTree( tree );
 				renderTree( tree );
 				renderSubfolderStrip();
@@ -1417,10 +1442,19 @@
 	function flattenTree( nodes, result ) {
 		result = result || [];
 		( nodes || [] ).forEach( function ( n ) {
-			result.push( { id: n.id, name: n.name, parent: n.parent, count: n.count } );
+			result.push( { id: n.id, name: n.name, parent: n.parent, count: n.count, deepCount: n.deepCount } );
 			if ( n.children && n.children.length ) { flattenTree( n.children, result ); }
 		} );
 		return result;
+	}
+
+	// Subfolders view: each folder's count includes all its descendants'
+	// (one folder per file, so the sum is exact).
+	function addDeepCounts( nodes ) {
+		( nodes || [] ).forEach( function ( n ) {
+			addDeepCounts( n.children );
+			n.deepCount = ( n.count || 0 ) + ( n.children || [] ).reduce( function ( t, c ) { return t + c.deepCount; }, 0 );
+		} );
 	}
 
 	function renderTree( tree ) {
@@ -1474,7 +1508,7 @@
 					toggle +
 					'<span class="dy-folder-item__icon dashicons dashicons-category"></span>' +
 					'<span class="dy-folder-item__name">' + esc( node.name ) + '</span>' +
-					'<span class="dy-folder-item__count">' + node.count + '</span>' +
+					'<span class="dy-folder-item__count">' + ( deepView && node.deepCount !== undefined ? node.deepCount : node.count ) + '</span>' +
 					( canManage ? '<button class="dy-item-menu-btn dy-folder-menu-btn" type="button" aria-haspopup="true" aria-label="' + esc( i18n.moreActions ) + '">' +
 						'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg>' +
 					'</button>' : '' ) +
@@ -1566,9 +1600,13 @@
 			var $b = $( '<button type="button" class="dy-subfolders__item"></button>' ).attr( 'data-id', f.id );
 			$b.append( '<span class="dashicons dashicons-category" aria-hidden="true"></span>' );
 			$b.append( $( '<span class="dy-subfolders__name"></span>' ).text( f.name ) );
-			$b.append( $( '<span class="dy-subfolders__count"></span>' ).text( f.count || 0 ) );
+			$b.append( $( '<span class="dy-subfolders__count"></span>' ).text( ( deepView && f.deepCount !== undefined ? f.deepCount : f.count ) || 0 ) );
 			$strip.append( $b );
 		} );
+		if ( deepView ) {
+			var below = descendantIds( id ).length;
+			$strip.append( $( '<span class="dy-subfolders__note"></span>' ).text( fmt( below === 1 ? i18n.deepNoteOne : i18n.deepNoteMany, below ) ) );
+		}
 		$anchor.prepend( $strip );
 	}
 	$( document ).on( 'click', '.dy-subfolders__item', function () {

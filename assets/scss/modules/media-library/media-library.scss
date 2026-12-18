@@ -2180,7 +2180,9 @@ body.upload-php .media-toolbar .search-form #media-search-input,
 body.upload-php .media-toolbar p.search-box input[type="search"],
 body.upload-php .media-toolbar p.search-box #media-search-input {
 	flex: 1 1 auto !important;
-	min-width: 0 !important;
+	/* Never narrower than its French placeholder, « Rechercher des médias »
+     (it read « Rechercher des mé » in a narrow window, RML 0.3.29). */
+  min-width: 180px !important;
 	max-width: 230px !important;
 	width: auto !important;
 }
@@ -2304,6 +2306,16 @@ body.upload-php .attachments {
  * auto-fill to fixed N columns. This prevents the column count from dropping
  * when the .wrap padding-right shrinks the container — items just resize.
  */
+/*
+ * The page scrolls, not this list: on the Media screen its height is its
+ * content, yet WordPress leaves it `overflow: auto`. That clipped the hover
+ * lift (scale 1.02), ring and shadow of every tile on the grid's edges
+ * (RML 0.3.29). Media windows keep theirs: there, the list does scroll.
+ */
+body.upload-php .attachments-browser .attachments {
+  overflow: visible !important;
+}
+
 body.upload-php[style*="--dy-cols"] .attachments {
 	grid-template-columns: repeat( var( --dy-cols, 6 ), minmax( 0, 1fr ) ) !important;
 }
@@ -6628,4 +6640,152 @@ body.dy-shell:not(.dy-ml-light):not(.dy-theme-light) :is(input[type=text], input
 body:not(.dy-ml-light):not(.dy-theme-light) .media-modal.dy-ml-modal :is(input[type=text], input[type=search], input[type=url], input[type=email], input[type=number], input:not([type]), textarea):not([readonly]):not([disabled]),
 body:not(.dy-ml-light):not(.dy-theme-light) .dy-dialog :is(input[type=text], input:not([type]), textarea):not([readonly]):not([disabled]) {
   cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='24' viewBox='0 0 16 24'%3E%3Cpath d='M5 3h6M5 21h6M8 3v18' fill='none' stroke='%23000' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M5 3h6M5 21h6M8 3v18' fill='none' stroke='%23fff' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") 8 12, text;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   TILES (RML 0.3.29): file blocks, labels, folder names, adaptive veil.
+   Drawn by tile-decor.js. Scoped to the Media screen and our media windows.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* A file without a preview: a solid block tinted by its type. */
+:is(body.upload-php .wp-core-ui, .media-modal.dy-ml-modal) .attachment.dy-tile-file .thumbnail {
+  background: color-mix(in srgb, var(--dyf, #8a8b92) 15%, var(--bg-card, #161a23)) !important;
+  background-image: none !important;
+  overflow: hidden;
+}
+:is(body.upload-php .wp-core-ui, .media-modal.dy-ml-modal) .attachment.dy-tile-file .thumbnail::before,
+:is(body.upload-php .wp-core-ui, .media-modal.dy-ml-modal) .attachment.dy-tile-file .thumbnail::after,
+:is(body.upload-php .wp-core-ui, .media-modal.dy-ml-modal) .attachment.dy-tile-file .centered {
+  display: none !important;
+}
+.dy-file { display: none; }
+:is(body.upload-php .wp-core-ui, .media-modal.dy-ml-modal) .dy-file {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 12% 12% 30%;
+  box-sizing: border-box;
+  pointer-events: none;
+}
+.dy-file__pic {
+  position: absolute;
+  right: -14%;
+  bottom: -10%;
+  width: 78%;
+  height: 78%;
+  color: var(--dyf);
+  opacity: 0.16;
+}
+.dy-file__kind {
+  position: relative;
+  font: 500 10px/1 var(--font-mono, ui-monospace, monospace);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-mute, #8a8b92);
+}
+.dy-file__ext {
+  position: relative;
+  font: 700 clamp(20px, 2.2vw, 30px)/1 var(--font-display, "Bricolage Grotesque", system-ui, sans-serif);
+  letter-spacing: -0.02em;
+  color: color-mix(in srgb, var(--dyf) 75%, #fff);
+}
+:is(body.dy-ml-light, body.dy-theme-light) .dy-file__ext { color: color-mix(in srgb, var(--dyf) 85%, #000); }
+:is(body.dy-ml-light, body.dy-theme-light) .dy-file__pic { opacity: 0.2; }
+/* Its name sits on the block: no veil. */
+:is(body.upload-php .wp-core-ui, .media-modal.dy-ml-modal) .attachment.dy-tile-file .filename {
+  background: none !important;
+  color: var(--ink, #ecedf2) !important;
+  padding: 0 12% 10% !important;
+}
+
+/* A file with a preview (a PDF's first page, an audio cover): its extension. */
+.dy-tile-ext { display: none; }
+:is(body.upload-php .wp-core-ui, .media-modal.dy-ml-modal) .dy-tile-ext {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 3;
+  display: block;
+  padding: 3px 7px;
+  border-radius: 6px;
+  background: var(--dyf, #8a8b92);
+  color: #fff;
+  font: 700 10px/1 var(--font-mono, ui-monospace, monospace);
+  letter-spacing: 0.06em;
+  pointer-events: none;
+}
+
+/* Subfolders view: the folder a tile comes from. */
+.dy-from { display: none; }
+:is(body.upload-php .wp-core-ui, .media-modal.dy-ml-modal) .dy-from {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: calc(100% - 16px);
+  padding: 3px 7px;
+  border-radius: 6px;
+  background: rgba(6, 8, 12, 0.72);
+  color: #ecedf2;
+  font: 600 10px/1.2 var(--font-body, system-ui, sans-serif);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+}
+:is(body.dy-ml-light, body.dy-theme-light) .dy-from { background: rgba(255, 255, 255, 0.9); color: #18181a; }
+/* With a type label already in the corner, the folder name goes below it. */
+.dy-tile-preview .dy-from { top: 30px; }
+
+/* The veil follows what is behind the title (measured by tile-decor.js). */
+:is(body.upload-php .wp-core-ui, .media-modal.dy-ml-modal) .attachment.dy-veil-light:not(:has(.filename))::after,
+:is(body.upload-php .wp-core-ui, .media-modal.dy-ml-modal) .attachment.dy-tile-preview.dy-veil-light .filename {
+  background: linear-gradient(to top, rgba(255, 255, 255, 0.9) 14%, rgba(255, 255, 255, 0.55) 58%, transparent 100%) !important;
+  color: #18181a !important;
+}
+:is(body.upload-php .wp-core-ui, .media-modal.dy-ml-modal) .attachment.dy-veil-dark:not(:has(.filename))::after,
+:is(body.upload-php .wp-core-ui, .media-modal.dy-ml-modal) .attachment.dy-tile-preview.dy-veil-dark .filename {
+  background: linear-gradient(to top, rgba(6, 8, 12, 0.85) 14%, rgba(6, 8, 12, 0.45) 58%, transparent 100%) !important;
+  color: #ecedf2 !important;
+}
+
+/* FOLDERS header: the subfolders view button beside "+". */
+.dy-panel-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+#dy-deep-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  min-height: 0;
+  padding: 0;
+  border: 1px solid var(--dy-edge, #1e2235);
+  border-radius: 4px;
+  background: none;
+  color: var(--ink-mute, #8a8b92);
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s, background 0.15s;
+}
+#dy-deep-toggle:hover { color: var(--ink, #ecedf2); background: var(--bg-elev, #1d2030); }
+#dy-deep-toggle.is-on {
+  border-color: color-mix(in srgb, var(--accent, #5b3efe) 45%, transparent);
+  background: color-mix(in srgb, var(--accent, #5b3efe) 18%, transparent);
+  color: var(--accent-text, var(--accent, #5b3efe));
+}
+#dy-deep-toggle:focus-visible { outline: 2px solid var(--accent, #5b3efe); outline-offset: 2px; }
+.dy-subfolders__note {
+  margin-left: 6px;
+  font: 500 12px/1.3 var(--font-body, system-ui, sans-serif);
+  color: var(--ink-mute, #8a8b92);
 }

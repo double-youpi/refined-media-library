@@ -4,7 +4,7 @@ Tags: media library organizer, media folders, folders, media library, webp
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 0.3.28
+Stable tag: 0.3.29
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -143,6 +143,13 @@ Privacy policy: https://doubleyoupi.com/privacy
 
 == Changelog ==
 
+= 0.3.29 =
+* New: a parent folder can show the media of all its subfolders. Switch it on with the layers button beside "+" in the folder panel; the choice is kept for you. Counts then include the subfolders, each tile names the folder it comes from, and the row of subfolders says how many are included.
+* New: files without a preview (ZIP, CSV, text, audio without a cover...) are shown as a solid block in their type's colour: the extension, its kind and a faint pictogram. Files WordPress gives a preview to (a PDF's first page, an audio cover) keep it, with their extension as a label.
+* Change: the veil under a tile's title follows what is behind it: light with a dark title over a light area, dark with a light title over a dark one, in both themes.
+* Fix: hovering a tile on the edge of the grid no longer cuts its outline and shadow.
+* Fix: the search field keeps room for its placeholder in narrow windows (it read "Rechercher des mé" in French).
+
 = 0.3.28 =
 * New: a folder you move is shown where it landed: its parent opens, it lights up for a moment, and a message says where it went, with an Undo button. The same goes for "Move to...".
 * New: a folder that holds subfolders lists them above the grid, one click away. A parent whose files all sit in subfolders no longer looks empty.
@@ -169,13 +176,12 @@ Privacy policy: https://doubleyoupi.com/privacy
 * Fix: a theme's or plugin's welcome notice no longer lands in the folder column (Hello Elementor).
 * Fix: in the media list, the "Attach" link reads as a link when Refined Admin Dashboard is also active.
 
-= 0.3.23 =
-* Fix: right-to-left languages (Arabic, Hebrew, Persian): the folder panel runs along the menu on the right, the detail panel opens on the left, and both resize in the right direction.
-* Fix: keyboard focus is visible on the settings cards and in the media library's search and filters; the hidden "Add Media File" button no longer takes the focus.
-
 The complete history is in changelog.txt, in the plugin folder, and on GitHub: https://github.com/double-youpi/refined-media-library
 
 == Upgrade Notice ==
+
+= 0.3.29 =
+Subfolder media in parent folders, solid file tiles, a title veil that follows the image.
 
 = 0.3.28 =
 Folders are easier to find again after a move, with Undo; a parent folder lists its subfolders.
@@ -191,6 +197,3 @@ Settings: no stray checkbox next to a disabled switch.
 
 = 0.3.24 =
 Welcome notices stay out of the folder column.
-
-= 0.3.23 =
-Right-to-left languages and visible keyboard focus.

@@ -43,6 +43,35 @@ class FolderTaxonomy extends AbstractModule {
 		// List View media library filter (wp-admin/upload.php).
 		add_action( 'restrict_manage_posts', [ $this, 'render_folder_filter' ], 10 );
 		add_action( 'pre_get_posts', [ $this, 'apply_folder_filter_list' ], 10, 1 );
+
+		// Each tile knows its folder, for the folder name shown in the
+		// subfolders view (RML 0.3.29).
+		add_filter( 'wp_prepare_attachment_for_js', [ $this, 'add_folder_to_js' ], 10, 2 );
+	}
+
+	/** User meta: 1 when a person views a parent folder with its subfolders' media. */
+	public const META_DEEP_VIEW = 'doubleyoupi_ml_deep_folders';
+
+	/**
+	 * Whether the current person opens a folder with the media of all its
+	 * subfolders. A way of looking, kept per person (RML 0.3.29), never a
+	 * site rule: an administrator must not impose it on everyone.
+	 */
+	public static function deep_view(): bool {
+		return (bool) get_user_meta( get_current_user_id(), self::META_DEEP_VIEW, true );
+	}
+
+	/**
+	 * @param array<string,mixed> $response
+	 * @return array<string,mixed>
+	 */
+	public function add_folder_to_js( $response, $attachment ): array {
+		$response = is_array( $response ) ? $response : [];
+		if ( $attachment instanceof \WP_Post ) {
+			$terms = get_the_terms( $attachment->ID, self::TAXONOMY );
+			$response['doubleyoupi_folder'] = is_array( $terms ) && $terms ? (int) $terms[0]->term_id : 0;
+		}
+		return $response;
 	}
 
 	/**
@@ -152,7 +181,7 @@ class FolderTaxonomy extends AbstractModule {
 					'taxonomy'         => self::TAXONOMY,
 					'field'            => 'term_id',
 					'terms'            => [ $folder_id ],
-					'include_children' => false,
+					'include_children' => self::deep_view(),
 				],
 			];
 		} elseif ( $folder_id === -1 ) {
@@ -241,7 +270,7 @@ class FolderTaxonomy extends AbstractModule {
 					'taxonomy'         => self::TAXONOMY,
 					'field'            => 'term_id',
 					'terms'            => [ $folder_id ],
-					'include_children' => false,
+					'include_children' => self::deep_view(),
 				],
 			] );
 		} elseif ( $folder_id === -1 ) {
